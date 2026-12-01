@@ -108,9 +108,9 @@ export function Envelope3DReveal({ onOpenedComplete }: Envelope3DRevealProps) {
                 'repeating-linear-gradient(to bottom, transparent 0px, transparent 19px, rgba(212, 140, 148, 0.16) 20px)',
             }}
           >
-            <p className="font-script text-xl text-[#B56A73]">Hồng Vân thương mến,</p>
+            <p className="font-script text-xl text-[#B56A73]">Gửi vợ thương mến</p>
             <p className="mt-2 font-handwriting text-xs leading-5 text-[#7C6E70]">
-              Chúc mừng sinh nhật tuổi 26 của em. Anh viết vài dòng thật chậm để gửi đến em…
+              Chúc mừng sinh nhật tuổi 26 của vợ. Anh viết vài lời gửi đến em…
             </p>
           </motion.div>
 

@@ -14,7 +14,7 @@ export interface CustomMediaState {
   voucherDescription: string;
 }
 
-const STORAGE_KEY = 'the-gift-hong-van-custom-media-v2';
+const STORAGE_KEY = 'the-gift-hong-van-custom-media-v3';
 
 export const DEFAULT_MEDIA_STATE: CustomMediaState = {
   globalRoseBackdrop:
@@ -36,9 +36,7 @@ export const DEFAULT_MEDIA_STATE: CustomMediaState = {
 
 export function loadCustomMedia(): CustomMediaState {
   try {
-    const raw =
-      window.localStorage.getItem(STORAGE_KEY) ||
-      window.localStorage.getItem('the-gift-hong-van-custom-media-v1');
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_MEDIA_STATE;
     const parsed = JSON.parse(raw) as Partial<CustomMediaState>;
     return {

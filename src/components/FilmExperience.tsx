@@ -5,24 +5,17 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  Download,
-  Feather,
   Flame,
-  Gift,
   Heart,
   RotateCcw,
   RotateCw,
-  Sparkles,
   Star,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { CakeFlavor, HONG_VAN_CONFIG } from '../config/hongVanContent';
 import { CustomMediaState } from '../lib/mediaStore';
-import { downloadKeepsakePostcard } from '../lib/postcardExporter';
 import { audioEngine } from '../lib/audioEngine';
 import { BloomingFlower } from './FloralDecorations';
 import { Envelope3DReveal } from './Envelope3DReveal';
-import { WishLanternOverlay } from './WishLanternOverlay';
 
 interface FilmExperienceProps {
   media: CustomMediaState;
@@ -34,8 +27,6 @@ interface FilmExperienceProps {
 }
 
 type FlowStep = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
-
-const WISH_STORAGE_KEY = 'the-gift-hong-van-26-wish';
 
 const SILK_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -84,22 +75,12 @@ export function FilmExperience({
   // Step 6: 4 English Flashcards
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
 
-  // Step 8: Final Surprise Reveal (Authentic Paper Letter + Handwriting Typewriter + P.S. Keepsakes)
+  // Step 8: Final Surprise Reveal (Authentic Paper Letter + Handwriting Typewriter)
   const [surpriseOpened, setSurpriseOpened] = useState(false);
-  const [psPanel, setPsPanel] = useState<'none' | 'voucher' | 'wish'>('none');
   const [letterCharIndex, setLetterCharIndex] = useState(0);
-  const [lanternWish, setLanternWish] = useState<string | null>(null);
 
   const fullLetterScript = `${media.letterSalutation}\n\n${media.letterBody}`;
   const isLetterFinished = letterCharIndex >= fullLetterScript.length;
-  const [savedWish, setSavedWish] = useState<string>(() => {
-    try {
-      return window.localStorage.getItem(WISH_STORAGE_KEY) || '';
-    } catch {
-      return '';
-    }
-  });
-  const [wishDraft, setWishDraft] = useState(savedWish);
 
   const photos = media.memories;
 
@@ -185,36 +166,6 @@ export function FilmExperience({
     setSurpriseOpened(true);
     audioEngine.playCelebrationChord();
     onGentleBurst();
-  };
-
-  const handleSaveWish = () => {
-    const trimmed = wishDraft.trim();
-    if (!trimmed) {
-      toast('Em hãy viết một điều ước nhỏ trước khi lưu nhé 🤍');
-      return;
-    }
-    try {
-      window.localStorage.setItem(WISH_STORAGE_KEY, trimmed);
-    } catch {
-      // Ignore storage error
-    }
-    setSavedWish(trimmed);
-    setLanternWish(trimmed);
-    audioEngine.playCelebrationChord();
-    onGentleBurst();
-    toast.success('Đã thả đèn trời mang theo điều ước tuổi 26 của Hồng Vân ✨');
-  };
-
-  const handleDownloadPostcard = () => {
-    audioEngine.playStarChime(4);
-    downloadKeepsakePostcard({
-      recipientName: HONG_VAN_CONFIG.recipientName,
-      age: HONG_VAN_CONFIG.age,
-      wishText: savedWish || wishDraft,
-      closing: media.letterClosing,
-      signature: media.letterSignature,
-    });
-    toast.success('Đã lưu tấm bưu thiếp kỷ niệm tuổi 26 về máy 💌');
   };
 
   const allStarsLit = litStars.length === HONG_VAN_CONFIG.littleStars.words.length;
@@ -330,18 +281,8 @@ export function FilmExperience({
                 transition={{ delay: 0.45, duration: 1.1 }}
                 className="mt-5 font-serif text-3xl leading-relaxed text-[#3A3132] sm:text-5xl"
               >
-                “Hồng Vân — cái tên dịu như một{' '}
-                <span className="soft-gold-text font-semibold">áng mây hồng</span>{' '}
-                trôi qua bầu trời buổi sớm bình yên.”
+                “<span className="soft-gold-text font-semibold">Hồng Vân</span> - gửi đến vợ thân yêu của anh”
               </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 1.8, duration: 1 }}
-                className="mx-auto mt-6 max-w-lg text-sm font-light leading-relaxed text-[#7C6E70] sm:text-base"
-              >
-                Như một đóa hoa hồng phấn nở thật lặng lẽ — không cần ồn ào, vẫn khiến cả thế giới của anh trở nên dịu dàng.
-              </motion.p>
             </motion.div>
           )}
 
@@ -361,20 +302,12 @@ export function FilmExperience({
                 transition={{ delay: 0.4, duration: 1 }}
                 className="mt-5 font-serif text-2xl leading-relaxed text-[#3A3132] sm:text-4xl"
               >
-                Anh luôn thương cách em dành trọn sự kiên nhẫn cho mái trường và những bạn nhỏ lớp tiểu học…
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2, duration: 1 }}
-                className="mx-auto mt-5 max-w-xl text-sm font-light leading-relaxed text-[#7C6E70] sm:text-base"
-              >
-                Từng từ tiếng Anh em dạy, từng ngôi sao vàng em khen thưởng — có những hôm về nhà giọng hơi khản, mắt hơi mỏi, nhưng ánh mắt em vẫn sáng lên khi kể chuyện về học trò.
+                “Chúc em trở thành một cô giáo tốt, luôn kiên nhẫn với học sinh và dạy chúng bằng tình thương yêu.”
               </motion.p>
             </motion.div>
           )}
 
-          {/* STEP 3: Sensitive Heart & Highland Peace */}
+          {/* STEP 3: Sensitive Heart & Peace */}
           {step === 3 && (
             <motion.div
               key="step-3"
@@ -390,15 +323,7 @@ export function FilmExperience({
                 transition={{ delay: 0.4, duration: 1.1 }}
                 className="mt-5 font-serif text-2xl leading-relaxed text-[#3A3132] sm:text-4xl"
               >
-                Anh biết em hay suy nghĩ nhiều, hay giữ nỗi mệt trong lòng để không làm ai phải lo lắng…
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2.2, duration: 1.1 }}
-                className="mx-auto mt-6 max-w-xl font-serif text-xl italic leading-relaxed text-[#B56A73] sm:text-2xl"
-              >
-                “Sang tuổi 26 rồi, em không cần phải gồng mình nữa đâu. Mệt thì tựa vào anh, cắm một bình hoa em thích, rồi mình cùng nhau tận hưởng những ngày thật bình yên nhé.”
+                “Anh biết em hay suy nghĩ nhiều, hay giữ nỗi mệt trong lòng. Những lúc vậy hãy chia sẻ cùng anh nhé.”
               </motion.p>
             </motion.div>
           )}
@@ -789,126 +714,7 @@ export function FilmExperience({
                       );
                     })()}
 
-                    {/* P.S. Tucked inside the envelope below the signature */}
-                    {isLetterFinished && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.35, duration: 0.8 }}
-                        className="mt-10 rounded-2xl border border-[#E8CDD1]/70 bg-[#FAF7F2]/92 p-5 text-left"
-                      >
-                      <p className="text-xs font-medium tracking-[0.2em] text-[#C5A059] uppercase">
-                        Tái bút (P.S.)
-                      </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#7C6E70]">
-                        Trong phong bì này anh có kẹp thêm một tấm phiếu nhỏ ngoài đời thực và một khoảng giấy nhỏ để em viết điều ước tuổi 26:
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            audioEngine.playPaperFlip();
-                            setPsPanel((p) => (p === 'voucher' ? 'none' : 'voucher'));
-                          }}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
-                            psPanel === 'voucher'
-                              ? 'bg-[#D48C94] text-[#FDFBF7]'
-                              : 'border border-[#D48C94]/45 bg-[#FDFBF7] text-[#B56A73] hover:bg-[#FBF4F5]'
-                          }`}
-                        >
-                          <Gift className="h-3.5 w-3.5" />
-                          <span>Mở Phiếu Đặc Quyền Tuổi 26</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            audioEngine.playPaperFlip();
-                            setPsPanel((p) => (p === 'wish' ? 'none' : 'wish'));
-                          }}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
-                            psPanel === 'wish'
-                              ? 'bg-[#D48C94] text-[#FDFBF7]'
-                              : 'border border-[#E8CDD1] bg-[#FDFBF7] text-[#7C6E70] hover:border-[#D48C94] hover:text-[#3A3132]'
-                          }`}
-                        >
-                          <Feather className="h-3.5 w-3.5" />
-                          <span>Thả đèn trời điều ước tuổi 26</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={handleDownloadPostcard}
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C5A059]/45 bg-[#FDFBF7] px-4 py-2 text-xs font-medium text-[#8C6D32] transition-colors hover:bg-[#FAF3E4]"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                          <span>Lưu bưu thiếp tuổi 26</span>
-                        </button>
-                      </div>
-
-                      <AnimatePresence mode="wait">
-                        {psPanel === 'voucher' && (
-                          <motion.div
-                            key="ps-voucher"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            className="mt-5 rounded-2xl border border-[#C5A059]/45 bg-[#FDFBF7] px-5 py-6 text-center"
-                          >
-                            <span className="inline-flex items-center gap-1 text-[10px] font-medium tracking-[0.26em] text-[#C5A059] uppercase">
-                              <Sparkles className="h-3 w-3" />
-                              {HONG_VAN_CONFIG.giftVoucher.voucherCode}
-                            </span>
-                            <h4 className="mt-2 font-serif text-2xl font-medium text-[#3A3132]">
-                              {media.voucherTitle}
-                            </h4>
-                            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#3A3132]/90">
-                              {media.voucherDescription}
-                            </p>
-                            <p className="mt-3 text-[11px] italic text-[#7C6E70]">
-                              {HONG_VAN_CONFIG.giftVoucher.voucherFootnote}
-                            </p>
-                          </motion.div>
-                        )}
-
-                        {psPanel === 'wish' && (
-                          <motion.div
-                            key="ps-wish"
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -6 }}
-                            className="mt-5 rounded-2xl border border-[#E8CDD1] bg-[#FDFBF7] p-4"
-                          >
-                            <textarea
-                              value={wishDraft}
-                              onChange={(e) => setWishDraft(e.target.value.slice(0, 300))}
-                              rows={3}
-                              placeholder="Viết một điều nhỏ em mong nhất trong năm 26 tuổi để thả lên bầu trời hoàng hôn..."
-                              className="w-full resize-none rounded-xl border border-[#E8CDD1] bg-[#FAF7F2] p-3 text-sm text-[#3A3132] outline-none focus:border-[#D48C94]"
-                            />
-                            <div className="mt-2.5 flex items-center justify-between">
-                              <span className="text-[11px] text-[#7C6E70]">{wishDraft.length} / 300</span>
-                              <button
-                                type="button"
-                                onClick={handleSaveWish}
-                                className="cursor-pointer rounded-full bg-[#D48C94] px-4 py-1.5 text-xs font-medium text-[#FDFBF7] hover:bg-[#B56A73]"
-                              >
-                                Thả đèn trời điều ước ✨
-                              </button>
-                            </div>
-                            {savedWish && (
-                              <p className="mt-3 rounded-xl bg-[#FBF4F5] px-3.5 py-2.5 font-serif text-sm italic text-[#3A3132]">
-                                “{savedWish}”
-                              </p>
-                            )}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
-                    )}
-
-                    <div className="mt-7 flex items-center justify-between border-t border-[#E8CDD1]/50 pt-4 text-xs text-[#7C6E70]">
+                    <div className="mt-8 flex items-center justify-between border-t border-[#E8CDD1]/50 pt-4 text-xs text-[#7C6E70]">
                       <span>{HONG_VAN_CONFIG.footer.signature}</span>
                       <button
                         type="button"
@@ -926,15 +732,6 @@ export function FilmExperience({
           )}
         </AnimatePresence>
       </main>
-
-      <AnimatePresence>
-        {lanternWish && (
-          <WishLanternOverlay
-            wishText={lanternWish}
-            onClose={() => setLanternWish(null)}
-          />
-        )}
-      </AnimatePresence>
     </motion.div>
   );
 }
