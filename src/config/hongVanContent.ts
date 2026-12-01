@@ -235,7 +235,7 @@ export const HONG_VAN_CONFIG = {
         phonetic: '/bluːm/',
         partOfSpeech: 'verb / noun',
         meaningForHer:
-          'Cách em luôn tỏa sáng thật lặng lẽ — như những bông hoa dại tinh khôi nở dịu dàng bên triền đồi.',
+          'Cách em luôn tỏa sáng thật lặng lẽ — như những bông hoa hồng tinh khôi nở dịu dàng bên ánh nắng.',
         note: 'Em không cần ồn ào vẫn khiến mọi thứ xung quanh trở nên đẹp hơn.',
       },
       {
