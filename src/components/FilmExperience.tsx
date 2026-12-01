@@ -70,6 +70,7 @@ export function FilmExperience({
 
   // Step 4: Photo memories
   const [photoIdx, setPhotoIdx] = useState(0);
+  const [reachedLastPhoto, setReachedLastPhoto] = useState(false);
 
   // Step 5: 4 Little Gold Stars
   const [litStars, setLitStars] = useState<number[]>([]);
@@ -103,14 +104,24 @@ export function FilmExperience({
     return () => window.clearTimeout(timer);
   }, [step]);
 
-  // Gentle auto-play slideshow during Step 4
+  // Gentle auto-play slideshow during Step 4 — pauses gently on the last photo & pulses "Đi tiếp"
   useEffect(() => {
     if (step !== 4) return;
-    const timer = window.setInterval(() => {
-      setPhotoIdx((prev) => (prev + 1) % photos.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [step, photos.length]);
+    if (photoIdx >= photos.length - 1) {
+      setReachedLastPhoto(true);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setPhotoIdx((prev) => {
+        const next = Math.min(prev + 1, photos.length - 1);
+        if (next === photos.length - 1) {
+          setReachedLastPhoto(true);
+        }
+        return next;
+      });
+    }, 4200);
+    return () => window.clearTimeout(timer);
+  }, [step, photoIdx, photos.length]);
 
   // Automatically glide into Step 8 (Final Surprise) right after cutting the 3D cake!
   useEffect(() => {
@@ -379,16 +390,39 @@ export function FilmExperience({
                 </div>
               </div>
 
-              <motion.button
-                type="button"
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => advanceTo(5)}
-                className="mt-7 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#D48C94]/45 bg-[#FDFBF7]/90 px-6 py-2.5 text-sm font-medium text-[#B56A73] shadow-xs transition-colors hover:bg-[#FBF4F5]"
-              >
-                <span>Đi tiếp cùng anh nhé</span>
-                <ArrowRight className="h-4 w-4" />
-              </motion.button>
+              <div className="mt-7 flex justify-center">
+                <motion.button
+                  type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  animate={
+                    reachedLastPhoto
+                      ? {
+                          scale: [1, 1.06, 1],
+                          boxShadow: [
+                            '0 0 0 0px rgba(212, 140, 148, 0.45)',
+                            '0 0 0 12px rgba(212, 140, 148, 0)',
+                            '0 0 0 0px rgba(212, 140, 148, 0)',
+                          ],
+                        }
+                      : { scale: 1 }
+                  }
+                  transition={
+                    reachedLastPhoto
+                      ? { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }
+                      : { duration: 0.3 }
+                  }
+                  onClick={() => advanceTo(5)}
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium transition-colors ${
+                    reachedLastPhoto
+                      ? 'bg-[#D48C94] text-[#FDFBF7] shadow-md hover:bg-[#B56A73]'
+                      : 'border border-[#D48C94]/45 bg-[#FDFBF7]/90 text-[#B56A73] shadow-xs hover:bg-[#FBF4F5]'
+                  }`}
+                >
+                  <span>Đi tiếp cùng anh nhé</span>
+                  <ArrowRight className="h-4 w-4" />
+                </motion.button>
+              </div>
             </motion.div>
           )}
 
