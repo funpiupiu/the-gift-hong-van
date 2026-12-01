@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", cursive;
+  --font-handwriting: "Charm", "Dancing Script", cursive;
+
+  --color-ivory: #FAF7F2;
+  --color-paper: #FDFBF7;
+  --color-blush-50: #FBF4F5;
+  --color-blush-100: #F4E4E6;
+  --color-blush-200: #E8CDD1;
+  --color-rose-cloud: #D48C94;
+  --color-rose-deep: #B56A73;
+  --color-champagne: #C5A059;
+  --color-champagne-soft: #E5D4B3;
+  --color-charcoal: #3A3132;
+  --color-muted: #7C6E70;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FAF7F2;
+    color: #3A3132;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(232, 205, 209, 0.38) 0%, transparent 45%),
+      radial-gradient(circle at 85% 28%, rgba(229, 212, 179, 0.28) 0%, transparent 42%),
+      radial-gradient(circle at 50% 80%, rgba(244, 228, 230, 0.35) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+.paper-card {
+  background: rgba(253, 251, 247, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 140, 148, 0.22);
+  box-shadow:
+    0 12px 36px -16px rgba(58, 49, 50, 0.08),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+.soft-gold-text {
+  background: linear-gradient(135deg, #B98E45 0%, #D48C94 55%, #B56A73 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 1s infinite;
+}
