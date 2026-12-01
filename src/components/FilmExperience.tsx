@@ -377,15 +377,6 @@ export function FilmExperience({
                     <ChevronRight className="h-4 w-4" />
                   </button>
                 </div>
-
-                <div className="mt-4">
-                  <p className="font-serif text-xl font-medium text-[#3A3132] sm:text-2xl">
-                    {photos[photoIdx].caption}
-                  </p>
-                  <p className="mt-1 font-serif text-sm italic text-[#7C6E70]">
-                    {photos[photoIdx].subcaption}
-                  </p>
-                </div>
               </div>
 
               <motion.button
