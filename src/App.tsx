@@ -27,6 +27,9 @@ export function App() {
   const [media, setMedia] = useState<CustomMediaState>(() => loadCustomMedia());
   const [customAudioName, setCustomAudioName] = useState<string | null>(null);
   const [mediaSettingsOpen, setMediaSettingsOpen] = useState(false);
+  const showSettingsButton =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('edit') === '1';
 
   // Restore saved custom MP3 from IndexedDB on load
   useEffect(() => {
@@ -106,20 +109,22 @@ export function App() {
       <AmbientCanvas burstKey={burstKey} />
       <BloomingTouchLayer />
 
-      {/* Discreet Studio Settings button (top-left, subtle opacity) */}
-      <button
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          setMediaSettingsOpen(true);
-        }}
-        title="Cài đặt ảnh, bức thư & nhạc nền"
-        aria-label="Cài đặt ảnh, bức thư và nhạc nền"
-        className="fixed top-5 left-5 z-50 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#D48C94]/30 bg-[#FDFBF7]/75 px-3 text-xs text-[#7C6E70] opacity-55 shadow-xs backdrop-blur transition-all hover:border-[#D48C94] hover:text-[#3A3132] hover:opacity-100"
-      >
-        <Settings2 className="h-4 w-4 text-[#B56A73]" />
-        <span className="hidden sm:inline">Cài đặt</span>
-      </button>
+      {/* Hidden Studio Settings button (only visible when ?edit=1 is in URL) */}
+      {showSettingsButton && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setMediaSettingsOpen(true);
+          }}
+          title="Cài đặt ảnh, bức thư & nhạc nền"
+          aria-label="Cài đặt ảnh, bức thư và nhạc nền"
+          className="fixed top-5 left-5 z-50 inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#D48C94]/30 bg-[#FDFBF7]/75 px-3 text-xs text-[#7C6E70] opacity-55 shadow-xs backdrop-blur transition-all hover:border-[#D48C94] hover:text-[#3A3132] hover:opacity-100"
+        >
+          <Settings2 className="h-4 w-4 text-[#B56A73]" />
+          <span className="hidden sm:inline">Cài đặt</span>
+        </button>
+      )}
 
       {/* Quiet Floating Audio Toggle */}
       {stage === 'film' && (
