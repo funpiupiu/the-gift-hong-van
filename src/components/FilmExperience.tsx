@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Flame,
+  Flower2,
   Heart,
   RotateCcw,
   RotateCw,
@@ -16,6 +17,7 @@ import { CustomMediaState } from '../lib/mediaStore';
 import { audioEngine } from '../lib/audioEngine';
 import { BloomingFlower } from './FloralDecorations';
 import { Envelope3DReveal } from './Envelope3DReveal';
+import { BouquetFinaleOverlay } from './BouquetFinaleOverlay';
 
 interface FilmExperienceProps {
   media: CustomMediaState;
@@ -75,9 +77,10 @@ export function FilmExperience({
   // Step 6: 4 English Flashcards
   const [flippedCards, setFlippedCards] = useState<Record<string, boolean>>({});
 
-  // Step 8: Final Surprise Reveal (Authentic Paper Letter + Handwriting Typewriter)
+  // Step 8: Final Surprise Reveal (Authentic Paper Letter + Handwriting Typewriter + Bouquet Finale)
   const [surpriseOpened, setSurpriseOpened] = useState(false);
   const [letterCharIndex, setLetterCharIndex] = useState(0);
+  const [bouquetOpen, setBouquetOpen] = useState(false);
 
   const fullLetterScript = `${media.letterSalutation}\n\n${media.letterBody}`;
   const isLetterFinished = letterCharIndex >= fullLetterScript.length;
@@ -714,6 +717,31 @@ export function FilmExperience({
                       );
                     })()}
 
+                    {/* Final Bouquet Reveal Trigger after Letter Finishes */}
+                    {isLetterFinished && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.45, duration: 0.85 }}
+                        className="mt-8 text-center"
+                      >
+                        <motion.button
+                          type="button"
+                          whileHover={{ scale: 1.03, y: -2 }}
+                          whileTap={{ scale: 0.97 }}
+                          onClick={() => {
+                            audioEngine.playCelebrationChord();
+                            onGentleBurst();
+                            setBouquetOpen(true);
+                          }}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-[#D48C94] to-[#C26E7B] px-7 py-3 text-sm font-medium text-[#FDFBF7] shadow-[0_12px_28px_-8px_rgba(181,106,115,0.55)] transition-all hover:shadow-[0_16px_32px_-8px_rgba(181,106,115,0.7)]"
+                        >
+                          <Flower2 className="h-4 w-4" />
+                          <span>Nhận bó hoa thật đẹp từ chồng</span>
+                        </motion.button>
+                      </motion.div>
+                    )}
+
                     <div className="mt-8 flex items-center justify-between border-t border-[#E8CDD1]/50 pt-4 text-xs text-[#7C6E70]">
                       <span>{HONG_VAN_CONFIG.footer.signature}</span>
                       <button
@@ -732,6 +760,19 @@ export function FilmExperience({
           )}
         </AnimatePresence>
       </main>
+
+      <AnimatePresence>
+        {bouquetOpen && (
+          <BouquetFinaleOverlay
+            onGentleBurst={onGentleBurst}
+            onClose={() => setBouquetOpen(false)}
+            onReplayFromSplash={() => {
+              setBouquetOpen(false);
+              onReplayFromSplash();
+            }}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
